@@ -12,8 +12,16 @@ const recipe =
   "Bloom 1 tsp gelatin in water, melt it into 600ml 10-min garlic chicken stock for instant tonkotsu body, add 2 tbsp soy tare, cook noodles 90 sec, top with a 6-min egg, pickled ginger and scallions.";
 
 const MAX_CHARS = 200;
-if (recipe.length < 1 || recipe.length > MAX_CHARS) {
+if (recipe.length < 1 || recipe.length > MAX_CHARS || !recipe.trim()) {
   throw new Error(`recipe must be 1-${MAX_CHARS} characters, got ${recipe.length}`);
+}
+// One sentence on one line: no line breaks, no edge whitespace, and
+// the only full stop is the final character.
+if (/[\r\n]/.test(recipe) || recipe !== recipe.trim()) {
+  throw new Error("recipe must be a single line with no edge whitespace");
+}
+if (!recipe.endsWith(".") || recipe.slice(0, -1).includes(".")) {
+  throw new Error("recipe must be exactly one sentence ending in a full stop");
 }
 
 mkdirSync("/output", { recursive: true });
